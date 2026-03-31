@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <body style="background:black; color:lime; font-family:monospace; text-align:center;">
+
+    <h1 id="texte"></h1>
+
+    <script>
+      // Liste des messages “hack”
+      let messages = [
+        "Connexion au serveur...",
+        "Accès en cours...",
+        "Contournement du pare-feu...",
+        "Téléchargement des données...",
+        "Accès aux fichiers personnels...",
+        "Envoi des données...",
+      ];
+
+      let index = 0;       // message actuel
+      let charIndex = 0;   // lettre actuelle
+
+      function ecrireMessage() {
+        if(index < messages.length) {
+          let texte = messages[index];
+          document.getElementById("texte").textContent = texte.substring(0, charIndex);
+          charIndex++;
+
+          if(charIndex <= texte.length) {
+            setTimeout(ecrireMessage, 100); // vitesse d’écriture
+          } else {
+            charIndex = 0;
+            index++;
+            setTimeout(ecrireMessage, 500); // pause entre messages
+          }
+        }
+      }
+
+      // Lancer le faux hack automatiquement
+      ecrireMessage();
+    </script>
+
+  </body>
+</html>
